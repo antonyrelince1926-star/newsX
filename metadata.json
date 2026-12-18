@@ -1,0 +1,8 @@
+{
+  "name": "Remix NewsX",
+  "description": "NewsX is a premium global news platform that turns news into practical understanding and actionable opportunities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
