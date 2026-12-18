@@ -136,18 +136,21 @@ export function NewsXPanel({
         </div>
       ) : null}
 
-      {story.analysis ? (
+      {story.analysis && DIMENSIONS.some(({ key }) => story.analysis?.[key]) ? (
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {DIMENSIONS.map(({ index, title, key }) => (
-            <NewsXDimension
-              key={index}
-              index={index}
-              title={title}
-              segment={story.analysis![key]}
-              isExpanded={expandedDimensions.has(index)}
-              onToggle={() => onToggleDimension(index)}
-            />
-          ))}
+          {DIMENSIONS.map(({ index, title, key }) => {
+            const segment = story.analysis?.[key];
+            return segment ? (
+              <NewsXDimension
+                key={index}
+                index={index}
+                title={title}
+                segment={segment}
+                isExpanded={expandedDimensions.has(index)}
+                onToggle={() => onToggleDimension(index)}
+              />
+            ) : null;
+          })}
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
