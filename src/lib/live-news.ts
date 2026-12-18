@@ -3,10 +3,7 @@ import {
   headlineSimilarity,
   verifyAndFilterStories,
 } from "@/lib/fact-check";
-import {
-  buildStoryTemplateAnalysis,
-  extractFocusTags,
-} from "@/lib/story-template";
+import { extractFocusTags } from "@/lib/story-template";
 import { buildThumbnailUrl } from "@/lib/utils";
 import type {
   Category,
@@ -187,12 +184,6 @@ function makeCandidate(
     sourceUrl,
     sources: [{ name: source, url: sourceUrl }],
     coverage: "single-publisher",
-    analysis: buildStoryTemplateAnalysis({
-      headline,
-      summary,
-      source,
-      categories,
-    }),
   };
 
   return {
@@ -273,12 +264,6 @@ function deduplicateCandidates(candidates: InternalCandidate[]): NewsStory[] {
       }
       if (incoming.summary.length > match.story.summary.length) {
         match.story.summary = incoming.summary;
-        match.story.analysis = buildStoryTemplateAnalysis({
-          headline: match.story.headline,
-          summary: incoming.summary,
-          source: match.story.source,
-          categories: match.story.categories,
-        });
       }
     }
   }
