@@ -85,7 +85,7 @@ export interface NewsStory {
     publisherCount: number;
   };
   verification?: NewsVerification;
-  analysis?: NewsXAnalysis | null;
+  analysis?: Partial<NewsXAnalysis> | null;
   impactType?: "general" | "impactful";
   impactScore?: number;
   sentiment?: "Positive" | "Negative" | "Neutral" | "Mixed";

@@ -1,6 +1,5 @@
 import type { FactCheckMatch, NewsStory, NewsVerification } from "@/types/news";
 import { analyzeNewsWithGroq } from "@/lib/groq-ml";
-import { buildStoryTemplateAnalysis } from "@/lib/story-template";
 
 const BLOCKED_DOMAINS = new Set([
   "theonion.com",
@@ -588,18 +587,17 @@ export async function verifyAndFilterStories(
           story.impactScore = groqResult.impactScore;
           story.sentiment = groqResult.sentiment;
           story.urgency = groqResult.urgency;
-          story.analysis = groqResult.analysis;
+          story.analysis = groqResult.impactType === "impactful"
+            ? groqResult.analysis ?? null
+            : null;
         } else {
-          story.impactType = trustScore >= 80 || isCorroborated ? "impactful" : "general";
-          story.impactScore = trustScore;
+          // AI failure or missing credentials must never turn source credibility
+          // into an impact signal. Keep verification status separate from impact.
+          story.impactType = "general";
+          story.impactScore = 0;
           story.sentiment = "Neutral";
-          story.urgency = trustScore >= 85 ? "High" : "Medium";
-          story.analysis = buildStoryTemplateAnalysis({
-            headline: story.headline,
-            summary: story.summary,
-            source: story.source,
-            categories: story.categories,
-          });
+          story.urgency = "Low";
+          story.analysis = null;
         }
 
         return story;
